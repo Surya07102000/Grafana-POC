@@ -1,0 +1,22 @@
+apiVersion: 1
+
+datasources:
+  - name: PostgreSQL-GrafanaPOC
+    type: postgres
+    access: proxy
+    url: postgres:5432
+    database: grafana_poc
+    user: postgres
+    secureJsonData:
+      password: grafana123
+    jsonData:
+      sslmode: disable
+      maxOpenConns: 100
+      maxIdleConns: 100
+      maxIdleConnsAuto: true
+      connMaxLifetime: 14400
+      postgresVersion: 1700
+      timescaledb: false
+      database: grafana_poc
+    isDefault: true
+    editable: true

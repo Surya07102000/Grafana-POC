@@ -1,0 +1,100 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Application Logs Dashboard",
+    "tags": ["logs", "monitoring", "applications"],
+    "style": "dark",
+    "timezone": "browser",
+    "editable": true,
+    "graphTooltip": 0,
+    "time": {
+      "from": "now-6h",
+      "to": "now"
+    },
+    "timepicker": {
+      "refresh_intervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h"],
+      "time_options": ["5m", "15m", "1h", "6h", "12h", "24h", "2d", "7d", "30d"]
+    },
+    "refresh": "1m",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Log Levels Distribution",
+        "type": "piechart",
+        "targets": [
+          {
+            "expr": "SELECT log_level, COUNT(*) as count FROM application_logs WHERE timestamp >= NOW() - INTERVAL '6 hours' GROUP BY log_level",
+            "format": "table",
+            "refId": "A"
+          }
+        ],
+        "options": {
+          "pieType": "pie",
+          "tooltip": {
+            "mode": "single"
+          },
+          "legend": {
+            "displayMode": "visible",
+            "placement": "right"
+          }
+        },
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "Logs by Source",
+        "type": "barchart",
+        "targets": [
+          {
+            "expr": "SELECT source, COUNT(*) as count FROM application_logs WHERE timestamp >= NOW() - INTERVAL '6 hours' GROUP BY source ORDER BY count DESC",
+            "format": "table",
+            "refId": "A"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+      },
+      {
+        "id": 3,
+        "title": "Recent Error Logs",
+        "type": "logs",
+        "targets": [
+          {
+            "expr": "SELECT timestamp, log_level, source, message FROM application_logs WHERE log_level = 'ERROR' ORDER BY timestamp DESC LIMIT 50",
+            "format": "logs",
+            "refId": "A"
+          }
+        ],
+        "options": {
+          "showTime": true,
+          "showLabels": false,
+          "showCommonLabels": false,
+          "wrapLogMessage": true,
+          "prettifyLogMessage": false,
+          "enableLogDetails": true
+        },
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 8}
+      },
+      {
+        "id": 4,
+        "title": "Log Volume Over Time",
+        "type": "timeseries",
+        "targets": [
+          {
+            "expr": "SELECT DATE_TRUNC('minute', timestamp) as time, COUNT(*) as count FROM application_logs WHERE timestamp >= NOW() - INTERVAL '6 hours' GROUP BY DATE_TRUNC('minute', timestamp) ORDER BY time",
+            "format": "time_series",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "short"
+          }
+        },
+        "gridPos": {"h": 6, "w": 24, "x": 0, "y": 16}
+      }
+    ]
+  }
+}

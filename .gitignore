@@ -1,0 +1,399 @@
+# Grafana POC - .gitignore
+# Comprehensive ignore patterns for Docker-based Grafana POC
+
+# ============================================================================
+# DOCKER & CONTAINERS
+# ============================================================================
+
+# Docker volumes and data
+docker-compose.override.yml
+.docker/
+volumes/
+data/
+
+# Docker environment files (sensitive)
+.env
+.env.local
+.env.production
+.env.docker
+
+# Docker build cache
+.dockerignore
+docker-compose.*.yml
+!docker-compose.yml
+
+# ============================================================================
+# NODE.JS APPLICATION
+# ============================================================================
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# Grunt intermediate storage
+.grunt
+
+# Bower dependency directory
+bower_components
+
+# node-waf configuration
+.lock-wscript
+
+# Compiled binary addons
+build/Release
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache
+.cache
+.parcel-cache
+
+# next.js build output
+.next
+
+# nuxt.js build output
+.nuxt
+
+# vuepress build output
+.vuepress/dist
+
+# Serverless directories
+.serverless/
+
+# FuseBox cache
+.fusebox/
+
+# DynamoDB Local files
+.dynamodb/
+
+# ============================================================================
+# GRAFANA DATA & CONFIGURATION
+# ============================================================================
+
+# Grafana data directories
+grafana-data/
+grafana_data/
+grafana/data/
+
+# Grafana logs
+grafana-logs/
+grafana/logs/
+*.log
+
+# Grafana plugins (if manually installed)
+grafana/plugins/
+grafana-plugins/
+
+# Grafana dashboards exports (keep templates)
+grafana-exports/
+dashboard-exports/
+*.json.backup
+
+# Grafana alerting data
+alerting/
+notifications/
+
+# Grafana SQLite database (if used)
+grafana.db
+grafana.db-shm
+grafana.db-wal
+
+# ============================================================================
+# POSTGRESQL / DATABASE
+# ============================================================================
+
+# PostgreSQL data directories
+postgres-data/
+postgresql-data/
+pgdata/
+
+# Database dumps and backups
+*.sql
+*.dump
+*.backup
+backups/
+db-backups/
+
+# PostgreSQL logs
+postgres-logs/
+postgresql.log
+pg_log/
+
+# Database connection files
+.pgpass
+pgpass.conf
+
+# pgAdmin data
+pgadmin-data/
+pgadmin_data/
+
+# ============================================================================
+# LOGS & TEMPORARY FILES
+# ============================================================================
+
+# Log files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Temporary directories
+tmp/
+temp/
+.tmp/
+.temp/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ============================================================================
+# DEVELOPMENT & IDE
+# ============================================================================
+
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ============================================================================
+# SECURITY & SENSITIVE DATA
+# ============================================================================
+
+# Environment variables
+.env*
+!.env.example
+
+# Secrets and keys
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*.csr
+
+# Configuration files with sensitive data
+config/local.json
+config/production.json
+local.json
+
+# API keys and tokens
+.apikeys
+.tokens
+credentials.json
+
+# SSL certificates
+ssl/
+certs/
+certificates/
+
+# ============================================================================
+# BUILD & DISTRIBUTION
+# ============================================================================
+
+# Build directories
+build/
+dist/
+out/
+
+# Compiled files
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+# Packages
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# ============================================================================
+# TESTING & COVERAGE
+# ============================================================================
+
+# Test results
+test-results/
+test-reports/
+junit.xml
+
+# Coverage reports
+coverage/
+.coverage
+*.cover
+.nyc_output
+lcov.info
+
+# Jest cache
+.jest/
+
+# ============================================================================
+# MONITORING & METRICS
+# ============================================================================
+
+# Prometheus data
+prometheus-data/
+prometheus.yml.bak
+
+# Custom metrics exports
+metrics-exports/
+performance-data/
+
+# Load testing results
+load-test-results/
+jmeter-results/
+
+# ============================================================================
+# DOCUMENTATION BUILD
+# ============================================================================
+
+# Generated documentation
+docs/build/
+docs/_build/
+site/
+_site/
+
+# Markdown cache
+.markdown-cache/
+
+# ============================================================================
+# PROJECT SPECIFIC
+# ============================================================================
+
+# Custom backup files
+*.bak
+*.backup
+*.old
+
+# Custom temporary files
+test_query.json
+curl-format.txt
+
+# Generated certificates
+*.crt
+*.key
+
+# Custom data files
+sample-data/
+test-data/
+
+# Screenshots and media (optional - uncomment if you don't want to track them)
+# screenshots/
+# *.png
+# *.jpg
+# *.jpeg
+# *.gif
+# *.mp4
+
+# ============================================================================
+# KEEP THESE FILES (Explicitly track important files)
+# ============================================================================
+
+# Important configuration files
+!docker-compose.yml
+!grafana-provisioning/**
+!sql/**
+!docs/**
+!*.md
+!package.json
+!Dockerfile
+
+# Keep example/template files
+!.env.example
+!config.example.js
+
+# Keep documentation
+!README.md
+!DOCKER_README.md
+!docs/
+
+# Keep SQL schema and sample data
+!sql/
+!*.sql

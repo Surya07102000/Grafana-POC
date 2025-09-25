@@ -1,0 +1,96 @@
+{
+  "alerts": [
+    {
+      "title": "High CPU Usage Alert",
+      "condition": "cpu_usage > 80",
+      "query": "SELECT AVG(cpu_usage) FROM system_metrics WHERE timestamp >= NOW() - INTERVAL '5 minutes'",
+      "thresholds": {
+        "warning": 70,
+        "critical": 85
+      },
+      "notification": {
+        "channels": ["email", "slack"],
+        "message": "CPU usage is above 80% for the last 5 minutes"
+      }
+    },
+    {
+      "title": "High Memory Usage Alert",
+      "condition": "memory_usage > 85",
+      "query": "SELECT AVG(memory_usage) FROM system_metrics WHERE timestamp >= NOW() - INTERVAL '5 minutes'",
+      "thresholds": {
+        "warning": 75,
+        "critical": 90
+      },
+      "notification": {
+        "channels": ["email"],
+        "message": "Memory usage is critically high"
+      }
+    },
+    {
+      "title": "High Error Rate Alert",
+      "condition": "error_rate > 3",
+      "query": "SELECT AVG(error_rate) FROM system_metrics WHERE timestamp >= NOW() - INTERVAL '10 minutes'",
+      "thresholds": {
+        "warning": 2,
+        "critical": 5
+      },
+      "notification": {
+        "channels": ["email", "slack", "webhook"],
+        "message": "Application error rate is above acceptable threshold"
+      }
+    },
+    {
+      "title": "Database Connection Issues",
+      "condition": "error_logs_count > 5",
+      "query": "SELECT COUNT(*) FROM application_logs WHERE log_level = 'ERROR' AND message LIKE '%database%' AND timestamp >= NOW() - INTERVAL '5 minutes'",
+      "thresholds": {
+        "warning": 3,
+        "critical": 8
+      },
+      "notification": {
+        "channels": ["email", "pagerduty"],
+        "message": "Multiple database connection errors detected"
+      }
+    },
+    {
+      "title": "Low Active Users",
+      "condition": "active_users < 10",
+      "query": "SELECT AVG(active_users) FROM system_metrics WHERE timestamp >= NOW() - INTERVAL '15 minutes'",
+      "thresholds": {
+        "warning": 20,
+        "critical": 5
+      },
+      "notification": {
+        "channels": ["email"],
+        "message": "Active user count is unusually low"
+      }
+    }
+  ],
+  "notification_channels": [
+    {
+      "name": "email",
+      "type": "email",
+      "settings": {
+        "addresses": ["admin@company.com", "ops-team@company.com"],
+        "subject": "Grafana POC Alert: {{alert.title}}"
+      }
+    },
+    {
+      "name": "slack",
+      "type": "slack",
+      "settings": {
+        "webhook_url": "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK",
+        "channel": "#monitoring",
+        "username": "Grafana POC"
+      }
+    },
+    {
+      "name": "webhook",
+      "type": "webhook",
+      "settings": {
+        "url": "http://localhost:3000/api/alerts/webhook",
+        "http_method": "POST"
+      }
+    }
+  ]
+}
